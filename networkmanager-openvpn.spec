@@ -3,10 +3,10 @@
 Summary:	NetworkManager VPN integration for OpenVPN
 Name:		networkmanager-openvpn
 Version:	1.12.3
-Release:	1
+Release:	2
 License:	GPLv2+
 Group:		System/Base
-Url:		https://www.gnome.org/projects/NetworkManager/
+Url:		https://wiki.gnome.org/Projects/NetworkManager
 Source0:	https://ftp.gnome.org/pub/GNOME/sources/NetworkManager-openvpn/%{url_ver}/NetworkManager-openvpn-%{version}.tar.xz
 Source1:	%{name}.sysusers
 
