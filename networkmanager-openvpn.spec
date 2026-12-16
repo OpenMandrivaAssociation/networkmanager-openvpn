@@ -2,13 +2,12 @@
 
 Summary:	NetworkManager VPN integration for OpenVPN
 Name:		networkmanager-openvpn
-Version:	1.12.3
-Release:	2
+Version:	1.12.5
+Release:	1
 License:	GPLv2+
 Group:		System/Base
 Url:		https://wiki.gnome.org/Projects/NetworkManager
 Source0:	https://ftp.gnome.org/pub/GNOME/sources/NetworkManager-openvpn/%{url_ver}/NetworkManager-openvpn-%{version}.tar.xz
-Source1:	%{name}.sysusers
 
 BuildRequires:	autoconf
 BuildRequires:	automake
@@ -59,13 +58,13 @@ GTK frontend for configuring OpenVPN connections with NetworkManager
 
 %install
 %make_install
-install -D -p -m 644 %{SOURCE1} %{buildroot}%{_sysusersdir}/%{name}.conf
 
 %find_lang NetworkManager-openvpn
 
 %files -f NetworkManager-openvpn.lang
 %doc AUTHORS README
-%{_sysusersdir}/%{name}.conf
+%{_sysusersdir}/nm-openvpn-sysusers.conf
+%{_tmpfilesdir}/nm-openvpn-tmpfiles.conf
 %{_datadir}/dbus-1/system.d/nm-openvpn-service.conf
 %{_libdir}/NetworkManager/libnm-vpn-plugin-openvpn.so
 %{_libexecdir}/nm-openvpn-service
