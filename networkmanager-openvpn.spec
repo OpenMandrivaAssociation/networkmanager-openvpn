@@ -1,4 +1,6 @@
 %define url_ver %(echo %{version}|cut -d. -f1,2)
+# Regenerating with slibtool crashes while linking the VPN plugin.
+%define _disable_rebuild_configure 1
 
 Summary:	NetworkManager VPN integration for OpenVPN
 Name:		networkmanager-openvpn
@@ -9,13 +11,8 @@ Group:		System/Base
 Url:		https://wiki.gnome.org/Projects/NetworkManager
 Source0:	https://ftp.gnome.org/pub/GNOME/sources/NetworkManager-openvpn/%{url_ver}/NetworkManager-openvpn-%{version}.tar.xz
 
-BuildRequires:	autoconf
-BuildRequires:	automake
-BuildRequires:	libtool-base
-BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	gettext
-BuildRequires:	libtool
 BuildRequires:	intltool
 BuildRequires:	perl-XML-Parser
 BuildRequires:	perl
